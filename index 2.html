@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Will You Be My Valentine, JAMES? ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ff9ecf, #ff6b9e);
+    overflow-x: hidden;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Animated Name */
+.name {
+    display: inline-block;
+    border-right: 3px solid white;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 2.5s steps(12), blink 0.7s infinite;
+    font-weight: bold;
+    text-shadow: 0 0 10px white, 0 0 20px #ff4f8b;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink {
+    50% { border-color: transparent }
+}
+
+h1 {
+    margin-top: 50px;
+    font-size: 2rem;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -20px;
+    font-size: 20px;
+    animation: floatUp linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh);
+        opacity: 0;
+    }
+}
+
+/* Buttons */
+button {
+    padding: 12px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.yes-btn {
+    background-color: white;
+    color: #ff4f8b;
+    font-weight: bold;
+}
+
+.no-btn {
+    background-color: #ff2e63;
+    color: white;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+.hidden {
+    display: none;
+}
+
+/* Confetti */
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Gift Cards */
+.gift-section {
+    margin-top: 30px;
+}
+
+.gift-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.card {
+    perspective: 1000px;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 120px;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.card.open .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 15px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.card-front {
+    background: white;
+    color: #ff4f8b;
+    font-weight: bold;
+}
+
+.card-back {
+    background: rgba(255,255,255,0.2);
+    transform: rotateY(180deg);
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: 1.5rem; }
+    button { width: 80%; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>
+        Will you be my Valentine, 
+        <span class="name">JAMES</span>? ❤️
+    </h1>
+
+    <div id="main-buttons">
+        <button class="yes-btn" onclick="sayYes()">YES 💖</button>
+        <button class="no-btn" id="noButton" onclick="moveNo()">NO 🙈</button>
+    </div>
+
+    <div id="response" class="hidden"></div>
+
+    <div id="giftSection" class="hidden gift-section">
+        <h2>Your Valentine Surprises 🎁</h2>
+
+        <div class="gift-container">
+            <div class="card" onclick="openCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">🎁 Gift 1 - Tap to Open</div>
+                    <div class="card-back">
+                        A personalized gift basket with your favorite snacks & surprises picked just for you ❤️
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">🎁 Gift 2 - Tap to Open</div>
+                    <div class="card-back">
+                        A bottle of your favorite cologne so you always smell irresistible 😌
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" onclick="openCard(this)">
+                <div class="card-inner">
+                    <div class="card-front">🎁 Gift 3 - Tap to Open</div>
+                    <div class="card-back">
+                        A romantic dinner at your favorite restaurant. Dress nice. It’s a date ❤️
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+/* Floating Hearts */
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💗";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 5) + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 8000);
+}
+setInterval(createHeart, 500);
+
+/* YES Button */
+function sayYes() {
+    document.getElementById("response").classList.remove("hidden");
+    document.getElementById("response").innerHTML =
+        "You just made me the happiest person ever 🥰";
+
+    document.getElementById("giftSection").classList.remove("hidden");
+    launchConfetti();
+}
+
+/* NO Button */
+function moveNo() {
+    const noBtn = document.getElementById("noButton");
+    noBtn.innerText = "Be serious 😌";
+    noBtn.style.position = "absolute";
+    noBtn.style.top = Math.random() * 70 + "%";
+    noBtn.style.left = Math.random() * 70 + "%";
+}
+
+/* Confetti */
+function launchConfetti() {
+    for (let i = 0; i < 120; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * 100 + "vw";
+        confetti.style.top = "-10px";
+        confetti.style.backgroundColor =
+            ["#fff", "#ffeb3b", "#00e5ff", "#ff4081"][Math.floor(Math.random() * 4)];
+        confetti.style.animationDuration = (2 + Math.random() * 2) + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => confetti.remove(), 3000);
+    }
+}
+
+/* Gift Card Flip */
+function openCard(card) {
+    card.classList.toggle("open");
+}
+
+</script>
+
+</body>
+</html>
